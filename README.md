@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Feature-First Boilerplate
 
-## Getting Started
+A reusable, production-ready **Next.js (App Router)** boilerplate built with a **feature-first architecture**, pre-configured with TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, ESLint, Husky, and lint-staged.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework:** [Next.js](https://nextjs.org/) (App Router)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Styling & UI:** [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)
+- **Server State Management:** [TanStack Query](https://tanstack.com/query/latest) (+ Devtools)
+- **Linting & Git Hooks:** [ESLint](https://eslint.org/), [Husky](https://typicode.github.io/husky/), and [lint-staged](https://github.com/lint-staged/lint-staged)
+- **Package Manager:** [pnpm](https://pnpm.io/)
+
+## Project Structure
+
+This project follows a **feature-first architecture** inside `src/` to keep code modular and scalable.
+
+```text
+src/
+├── app/                      # Next.js App Router (routing, layout, global styles)
+│   ├── globals.css
+│   ├── layout.tsx            # Wrapped with QueryProvider
+│   └── page.tsx
+├── components/
+│   ├── providers/            # Global React context/providers (e.g. QueryProvider)
+│   └── ui/                   # Reusable shadcn/ui components
+├── features/                 # Domain-specific feature modules
+│   └── _example/             # Example feature structure
+│       ├── components/       # Feature-specific UI components
+│       ├── hooks/            # Custom hooks & TanStack Query hooks
+│       ├── services/         # API calls / query functions
+│       ├── index.ts          # Public exports for the feature
+│       └── types.ts          # Feature-specific TypeScript types
+├── lib/                      # Shared utilities & configurations
+│   ├── query-client.ts       # Default TanStack QueryClient config
+│   └── utils.ts              # shadcn/ui class name utility (cn)
+└── types/                    # Global TypeScript definitions
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
