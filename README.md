@@ -2,7 +2,7 @@
 
 A reusable, production-ready **Next.js (App Router)** boilerplate built with a **feature-first architecture**, pre-configured with TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, ESLint, Husky, and lint-staged.
 
-## Tech Stacks
+## Tech Stack
 
 - **Framework:** [Next.js](https://nextjs.org/) (App Router)
 - **Language:** [TypeScript](https://www.typescriptlang.org/)
