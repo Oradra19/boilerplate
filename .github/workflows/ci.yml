@@ -2,13 +2,9 @@ name: CI
 
 on:
   push:
-    branches:
-      - main
-      - dev
+    branches: [main, dev]
   pull_request:
-    branches:
-      - main
-      - dev
+    branches: [main, dev]
 
 jobs:
   ci:
@@ -18,25 +14,28 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up pnpm
+      - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 11.21.0
+          version: 9
 
-      - name: Set up Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24.11.0
-          cache: pnpm
+          node-version: 20
+          cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
+      - name: Run ESLint
         run: pnpm lint
 
-      - name: Type-check
+      - name: Generate Next.js types
+        run: pnpm exec next typegen
+
+      - name: TypeScript type check
         run: pnpm exec tsc --noEmit
 
-      - name: Build
+      - name: Build project
         run: pnpm build
