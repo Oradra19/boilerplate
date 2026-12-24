@@ -1,38 +1,37 @@
 # Next.js Feature-First Boilerplate
 
-A reusable, production-ready **Next.js (App Router)** boilerplate built with a **feature-first architecture**, pre-configured with TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, ESLint, Husky, and lint-staged.
+![CI](https://github.com/Oradra19/boilerplate/actions/workflows/ci.yml/badge.svg)
+
+Boilerplate Next.js + TypeScript yang sudah siap pakai dengan arsitektur **feature-first**, komponen **shadcn/ui**, manajemen state server **TanStack Query**, standar kode otomatis (**ESLint**, **Husky**, **lint-staged**), dan **CI GitHub Actions**.
+
+Dibuat untuk mempercepat inisialisasi project baru tanpa perlu setup ulang konfigurasi dasar dari nol.
 
 ## Tech Stack
 
-- **Framework:** [Next.js](https://nextjs.org/) (App Router)
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Styling & UI:** [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)
-- **Server State Management:** [TanStack Query](https://tanstack.com/query/latest) (+ Devtools)
-- **Linting & Git Hooks:** [ESLint](https://eslint.org/), [Husky](https://typicode.github.io/husky/), and [lint-staged](https://github.com/lint-staged/lint-staged)
-- **Package Manager:** [pnpm](https://pnpm.io/)
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **UI Components:** shadcn/ui
+- **Styling:** Tailwind CSS
+- **Data Fetching / Server State:** TanStack Query
+- **Package Manager:** pnpm
+- **Code Quality:** ESLint, Husky, lint-staged
+- **CI:** GitHub Actions (`.github/workflows/ci.yml`)
 
-## Project Structure
+## Arsitektur: Feature-First
 
-This project follows a **feature-first architecture** inside `src/` to keep code modular and scalable.
+Project ini menggunakan struktur **feature-first** supaya kode tetap rapi, modular, dan mudah dikembangkan saat skala aplikasi membesar. Setiap fitur memiliki foldernya sendiri (komponen, hooks, API/service, types) alih-alih menumpuk semua file berdasarkan jenisnya.
 
 ```text
 src/
-├── app/                      # Next.js App Router (routing, layout, global styles)
-│   ├── globals.css
-│   ├── layout.tsx            # Wrapped with QueryProvider
-│   └── page.tsx
-├── components/
-│   ├── providers/            # Global React context/providers (e.g. QueryProvider)
-│   └── ui/                   # Reusable shadcn/ui components
-├── features/                 # Domain-specific feature modules
-│   └── _example/             # Example feature structure
-│       ├── components/       # Feature-specific UI components
-│       ├── hooks/            # Custom hooks & TanStack Query hooks
-│       ├── services/         # API calls / query functions
-│       ├── index.ts          # Public exports for the feature
-│       └── types.ts          # Feature-specific TypeScript types
-├── lib/                      # Shared utilities & configurations
-│   ├── query-client.ts       # Default TanStack QueryClient config
-│   └── utils.ts              # shadcn/ui class name utility (cn)
-└── types/                    # Global TypeScript definitions
+├── app/                # Routing Next.js App Router (page, layout, api)
+├── components/         # Komponen UI bersama / global (termasuk shadcn/ui)
+│   └── ui/             # Komponen bawaan shadcn/ui
+├── features/           # Modul berdasarkan fitur bisnis
+│   └── example/
+│       ├── api/        # Request / query function (untuk TanStack Query)
+│       ├── components/ # Komponen khusus fitur ini
+│       ├── hooks/      # Custom hooks khusus fitur ini
+│       └── types/      # Tipe TypeScript khusus fitur ini
+├── lib/                # Utilitas dan konfigurasi global (misal utils.ts)
+└── providers/          # Context & QueryClientProvider (jika ada)
 ```
